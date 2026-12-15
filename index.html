@@ -669,7 +669,7 @@ p{margin:0 0 1em}
     // place the notes
     say1.style.left = Math.max(0, ax - 170) + 'px'; say1.style.top = (ay - 150) + 'px';
     say2.style.left = Math.min(h.width - 300, f5.left - h.left - 80) + 'px'; say2.style.top = (f5.bottom - h.top + 34) + 'px';
-    replay.style.left = say2.style.left; replay.style.top = (f5.bottom - h.top + 112) + 'px';
+    replay.style.left = (parseFloat(say2.style.left) + 14) + 'px'; replay.style.top = (f5.bottom - h.top + 34 + say2.offsetHeight + 14) + 'px';
   }
 
   const timers = [];
