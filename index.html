@@ -3,220 +3,715 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hamza Kashif · AI & Workflow Automation Projects</title>
-<meta name="description" content="Projects by Hamza Kashif: self-hosted AI video automation on n8n, a YouTube trend predictor and a demonetization-risk model.">
-<meta property="og:title" content="Hamza Kashif · AI & Workflow Automation Projects">
+<title>Hamza Kashif, AI and workflow automation</title>
+<meta name="description" content="Hamza Kashif builds self-hosted AI pipelines that turn a spreadsheet row into a published video, plus machine-learning models on YouTube data.">
+<meta property="og:title" content="Hamza Kashif, AI and workflow automation">
 <meta property="og:description" content="Self-hosted AI video pipelines on n8n, plus machine-learning projects on YouTube data.">
 <meta property="og:image" content="https://hamzakashif023.github.io/assets/review-pipeline-full.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23C2410C'/><text x='32' y='43' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='white'>HK</text></svg>">
+<meta name="theme-color" content="#F1F3F2">
+<link rel="preload" href="assets/tanker.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/erode.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='6' y='4' width='52' height='56' rx='6' fill='%23111'/><rect x='14' y='16' width='36' height='32' rx='3' fill='%23F1F3F2'/><circle cx='32' cy='32' r='9' fill='none' stroke='%23E1251B' stroke-width='4'/></svg>">
 <style>
-  :root{
-    --bg:#FAF8F4; --panel:#F3EEE6; --card:#FFFFFF; --line:#E7E1D7;
-    --ink:#1C1917; --muted:#57534E; --soft:#78716C; --accent:#C2410C; --accent-bg:#FFF4EC;
-    --radius:16px; --max:1080px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  nav{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .name{font-weight:800;color:var(--ink);letter-spacing:-.01em}
-  nav .links{display:flex;gap:22px;font-size:15px}
-  nav .links a{color:var(--muted)} nav .links a:hover{color:var(--ink);text-decoration:none}
-  @media (max-width:720px){nav .links a.hide-sm{display:none}}
+@font-face{font-family:"Tanker";src:url(assets/tanker.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Erode";src:url(assets/erode.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Erode";src:url(assets/erode-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Shantell Sans";src:url(assets/shantell.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
-  header.hero{padding:84px 0 56px}
-  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-  h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;letter-spacing:-.025em;margin:14px 0 18px;max-width:880px}
-  h1 em{font-style:normal;color:var(--accent)}
-  .lead{font-size:19px;color:var(--muted);max-width:720px;margin:0 0 28px}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--ink);color:var(--ink);background:transparent}
-  .btn.primary{background:var(--ink);color:#fff}
-  .btn:hover{text-decoration:none;transform:translateY(-1px)}
-  .open{margin-top:26px;display:inline-block;background:var(--accent-bg);border:1px solid #FED7AA;color:#7C2D12;padding:8px 14px;border-radius:10px;font-size:14.5px}
+:root{
+  --table:#F1F3F2;      /* light-table glass */
+  --glow:#FFFFFF;
+  --ink:#000;
+  --ink-2:#4B4E4D;
+  --film:#111110;       /* film base */
+  --emul:#EDE8DC;       /* developed emulsion / drawings on film */
+  --rebate:#C9C3B4;     /* edge printing */
+  --grease:#E1251B;     /* red grease pencil */
+  --tape:rgba(236,210,120,.82);
+  --paper:#FFFFFF;
+  --pad:clamp(18px,4vw,56px);
+  --max:1280px;
+  --display:"Tanker",Impact,"Arial Narrow",sans-serif;
+  --serif:"Erode",Georgia,serif;
+  --hand:"Shantell Sans","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 70% at 50% 18%,var(--glow) 0%,var(--table) 55%,#E3E6E5 100%) fixed,var(--table);overflow-x:hidden}
+/* film grain over everything */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{color:var(--grease)}
+:focus-visible{outline:3px solid var(--grease);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+p{margin:0 0 1em}
+.hand{font-family:var(--hand);color:var(--grease);font-weight:500;line-height:1.2}
+.tape{position:absolute;width:110px;height:30px;background:var(--tape);z-index:3;
+  clip-path:polygon(3% 8%,10% 0,22% 9%,35% 2%,50% 8%,63% 0,78% 7%,92% 1%,100% 10%,97% 92%,88% 100%,74% 93%,60% 100%,46% 92%,31% 100%,17% 93%,4% 100%,0 88%);
+  box-shadow:0 1px 0 rgba(0,0,0,.04)}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 72px}
-  .stat{background:var(--panel);border-radius:var(--radius);padding:20px 20px 18px}
-  .stat b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
-  .stat span{color:var(--muted);font-size:14px}
-  @media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+/* ---------- top ---------- */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding-top:22px;padding-bottom:8px;position:relative;z-index:5}
+.top .note{font-size:17px}
+.top nav{display:flex;gap:22px;font-size:18px}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline}
 
-  section{padding:8px 0 64px}
-  h2{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
-  .sub{color:var(--muted);margin:0 0 28px;max-width:760px}
-  .project{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;margin-bottom:26px}
-  .project h3{font-size:24px;letter-spacing:-.015em;margin:4px 0 10px}
-  .tagline{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:820px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-  .tag{font-size:13px;font-weight:600;color:#7C2D12;background:var(--accent-bg);border:1px solid #FED7AA;padding:4px 11px;border-radius:999px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-  @media (max-width:820px){.two{grid-template-columns:1fr}.project{padding:22px}}
-  ul.points{margin:0;padding-left:20px} ul.points li{margin:0 0 8px}
-  figure{margin:22px 0 0}
-  figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#1a1a1a}
-  figure.light img{background:#fff}
-  figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
-  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media (max-width:820px){.gallery{grid-template-columns:1fr}}
-  .more{display:inline-flex;gap:6px;font-weight:700;margin-top:20px}
-  .metric{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 4px}
-  .metric div{background:var(--panel);border-radius:12px;padding:12px 16px;min-width:150px}
-  .metric b{display:block;font-size:22px} .metric span{font-size:13.5px;color:var(--muted)}
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:clamp(10px,2vw,24px)}
+.name{font-family:var(--display);font-weight:400;margin:0;line-height:.8;letter-spacing:-.005em;font-size:clamp(120px,26vw,380px);text-transform:uppercase}
+.name span{display:block}
+.name span+span{margin-top:clamp(70px,9.5vw,140px)}
 
-  .smalls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media (max-width:900px){.smalls{grid-template-columns:1fr}}
-  .small{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .small h4{margin:0 0 8px;font-size:17px}
-  .small p{margin:0;color:var(--muted);font-size:15px}
+.reel{position:absolute;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));top:clamp(100px,19.4vw,286px);z-index:2;transform:rotate(-3.2deg);transform-origin:50% 50%}
+.strip{position:relative;background:var(--film);padding:16px 0;box-shadow:0 18px 30px -18px rgba(0,0,0,.55)}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Crect x='6' y='1.5' width='10' height='7' rx='1.6' fill='%23F1F3F2'/%3E%3C/svg%3E") repeat-x}
+.strip::before{top:3px}.strip::after{bottom:3px}
+.frames{display:flex;gap:10px;justify-content:center;padding:0 clamp(14px,7vw,96px)}
+.frame{flex:0 1 190px;min-width:0}
+.frame .win{aspect-ratio:3/2;background:#1C1B19;border-radius:3px;display:grid;place-items:center;overflow:hidden}
+.frame svg{width:82%;height:auto;stroke:var(--emul);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  opacity:.1;filter:blur(2px);transition:opacity .7s ease,filter .7s ease}
+.frame.dev svg{opacity:1;filter:none}
+.frame .fill{fill:var(--emul);stroke:none}
+.frame .red{stroke:var(--grease)}
+.frame .redfill{fill:var(--grease);stroke:none}
+.frame .cap{display:flex;gap:10px;font-family:var(--serif);font-weight:600;font-size:12.5px;letter-spacing:.02em;color:var(--rebate);padding:6px 2px 0}
+.frame .cap span:first-child{color:#8E8A80}
+.reel .tape.l{left:5%;top:-12px;transform:rotate(-6deg)}
+.reel .tape.r{right:1.5%;top:-12px;transform:rotate(5deg)}
 
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  @media (max-width:820px){.skills{grid-template-columns:1fr}}
-  .skills div{background:var(--panel);border-radius:var(--radius);padding:20px}
-  .skills h4{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-  .skills p{margin:0;font-size:15px}
+.marks{position:absolute;inset:0;pointer-events:none;z-index:4}
+.marks svg{position:absolute;overflow:visible}
+.marks path{fill:none;stroke:var(--grease);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,.1,.3,1)}
+.draw.on path{stroke-dashoffset:0}
+.say{position:absolute;z-index:4;font-size:clamp(17px,1.5vw,21px);max-width:13em;margin:0;background:var(--paper);padding:8px 13px 9px;rotate:-2.5deg;box-shadow:0 10px 16px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s}
+.say.on{opacity:1;transform:none}
+.say.s2{rotate:1.8deg}
+.replay{position:absolute;z-index:6;font:inherit;font-family:var(--hand);font-size:15px;color:var(--ink-2);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.replay:hover{color:var(--grease)}
+.mcap{display:none}
+@media (max-width:900px){.say,.replay,.marks .arw{display:none!important}.mcap{display:block;font-size:clamp(19px,2vw,23px);margin:26px 0 0;max-width:24em}}
+@media (prefers-reduced-motion:reduce){.frame svg,.say,.draw path{transition:none!important}}
 
-  footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);font-size:14.5px}
-  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-  .note{max-width:640px}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start;margin-top:clamp(56px,7vw,100px)}
+.intro .lead{font-size:clamp(22px,2.3vw,32px);line-height:1.32;font-weight:420;margin:0;letter-spacing:-.005em}
+.intro .lead em{font-style:italic}
+.side{position:relative;padding-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-family:var(--display);text-transform:uppercase;font-size:22px;letter-spacing:.02em;line-height:1;padding:14px 18px 12px;border:2.5px solid var(--ink);border-radius:4px;background:var(--paper);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{color:var(--ink);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--grease)}
+.btn.solid:hover{color:var(--paper);box-shadow:2px 2px 0 var(--grease)}
+.avail{margin-top:26px;font-size:19px;max-width:20em;transform:rotate(-1.5deg)}
+
+/* ---------- slide mounts (numbers) ---------- */
+.slides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,120px)}
+.slide{background:#FBFBF8;border-radius:12px;padding:16px 16px 14px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 14px 24px -14px rgba(0,0,0,.35);transform:rotate(var(--r,0deg))}
+.slide .win{background:var(--film);border-radius:6px;aspect-ratio:4/3;display:grid;place-items:center;color:var(--emul)}
+.slide b{font-family:var(--display);font-weight:400;font-size:clamp(46px,5.6vw,84px);line-height:1;letter-spacing:.005em}
+.slide span{display:block;margin-top:12px;font-family:var(--hand);font-size:15.5px;line-height:1.3;color:#222}
+@media (max-width:900px){.slides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- sections ---------- */
+.sec{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,10vw,150px);line-height:.85;margin:0 0 clamp(26px,3vw,40px);letter-spacing:.005em}
+.sec small{display:block;font-family:var(--hand);text-transform:none;color:var(--grease);font-size:clamp(17px,1.6vw,22px);letter-spacing:0;margin-top:14px;line-height:1.2}
+
+/* a print on the table */
+.print{position:relative;background:var(--paper);padding:clamp(22px,4vw,56px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 26px 40px -28px rgba(0,0,0,.45);margin-bottom:clamp(40px,6vw,80px)}
+.print > .tape.a{left:-24px;top:18px;transform:rotate(-38deg)}
+.print > .tape.b{right:-24px;top:18px;transform:rotate(38deg)}
+.when{font-family:var(--hand);color:var(--grease);font-size:18px;margin:0 0 6px}
+.print h3{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.02em;margin:0 0 18px;max-width:14em}
+.head2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
+.head2 p{font-size:clamp(19px,1.6vw,21px)}
+.built{color:var(--ink-2);font-style:italic}
+@media (max-width:880px){.head2{grid-template-columns:1fr}}
+
+.arch{margin:clamp(30px,4vw,54px) 0 0;position:relative}
+.arch .scroll{overflow-x:auto;border:1.5px solid #D9DCDA;border-radius:4px;background:#FCFCFA}
+.arch svg{display:block;width:100%;min-width:880px;height:auto}
+.arch figcaption{font-size:16px;color:var(--ink-2);font-style:italic;margin-top:10px}
+.arch .mhint{display:none;font-family:var(--hand);color:var(--grease);font-size:16px;margin:0 0 8px}
+@media (max-width:880px){.arch .mhint{display:block}}
+
+/* contact sheet of the workflow screenshots */
+.sheet{position:relative;margin:clamp(34px,5vw,64px) calc(-1 * clamp(22px,4vw,56px)) 0;background:var(--film);color:var(--emul);padding:20px 0 16px}
+.sheet::before,.sheet::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10'%3E%3Crect x='6' y='1.5' width='10' height='7' rx='1.6' fill='%23FFFFFF'/%3E%3C/svg%3E") repeat-x}
+.sheet::before{top:4px}.sheet::after{bottom:4px}
+.sheet .head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;padding:8px clamp(22px,4vw,56px) 14px}
+.sheet .head p{margin:0}
+.sheet .head .t{font-family:var(--display);text-transform:uppercase;font-size:26px;letter-spacing:.02em}
+.sheet .head .hand{font-size:17px;color:#FF6A5C}
+.neg{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:clamp(22px,4vw,56px);padding:0 clamp(22px,4vw,56px) 16px;scrollbar-color:#4B4E4D var(--film)}
+.neg:focus-visible{outline-offset:-4px}
+.neg figure{margin:0;flex:none;scroll-snap-align:start;position:relative}
+.neg .no{font-family:var(--serif);font-weight:600;font-size:12.5px;color:var(--rebate);letter-spacing:.03em;margin-bottom:6px;display:flex;gap:14px}
+.neg img{display:block;height:clamp(200px,30vw,360px);width:auto;border-radius:3px}
+.neg figcaption{font-size:15.5px;color:#D8D3C6;max-width:40em;margin-top:8px;font-style:italic}
+.neg .loop{position:absolute;left:-14px;top:6px;width:calc(100% + 28px);height:calc(clamp(200px,30vw,360px) + 34px);pointer-events:none;overflow:visible}
+.neg .loop path{fill:none;stroke:var(--grease);stroke-width:4;stroke-linecap:round}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);margin-top:clamp(30px,4vw,54px)}
+.cols h4{font-family:var(--hand);color:var(--grease);font-weight:600;font-size:22px;margin:0 0 6px}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{padding:12px 0 12px 28px;position:relative;border-top:1px solid #E2E4E2}
+.cols li::before{content:"";position:absolute;left:2px;top:22px;width:14px;height:2.5px;background:var(--ink);border-radius:2px;transform:rotate(-8deg)}
+.cols li b{font-weight:650}
+@media (max-width:880px){.cols{grid-template-columns:1fr}}
+.go{display:inline-block;margin-top:28px;font-family:var(--display);text-transform:uppercase;font-size:24px;letter-spacing:.02em;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;text-decoration-color:var(--grease)}
+
+/* index cards for the ML projects */
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:start;margin-bottom:clamp(40px,6vw,80px)}
+.card{position:relative;background:
+  linear-gradient(var(--paper),var(--paper)) padding-box;
+  padding:clamp(22px,3vw,40px);box-shadow:0 1px 0 rgba(0,0,0,.05),0 24px 36px -26px rgba(0,0,0,.45);transform:rotate(var(--r,0deg))}
+.card::before{content:"";position:absolute;left:0;right:0;top:clamp(58px,5.6vw,74px);height:2px;background:#E9A3A0}
+.card > .tape{left:50%;top:-14px;transform:translateX(-50%) rotate(-3deg)}
+.card .when{margin-bottom:clamp(22px,2.2vw,30px)}
+.card h3{font-family:var(--serif);font-weight:600;font-size:clamp(28px,2.8vw,40px);line-height:1.05;letter-spacing:-.015em;margin:0 0 14px}
+.card p{font-size:18px}
+@media (max-width:980px){.cards{grid-template-columns:1fr}.card{transform:none}}
+
+.chart{margin:8px 0 24px}
+.chart .q{font-family:var(--hand);font-size:17px;font-weight:600;margin:0 0 10px;color:#222}
+.bar{display:grid;grid-template-columns:8.6em minmax(0,1fr);align-items:center;gap:12px;padding:5px 0}
+.bar .lab{font-size:16px;color:var(--ink-2);line-height:1.2}
+.bar .track{position:relative;height:30px;background:#EEF0EE;border-radius:0 4px 4px 0}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:var(--film);border-radius:0 4px 4px 0}
+.bar .fill.muted{background:#AEB2AF}
+.bar .ext{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;background:repeating-linear-gradient(135deg,var(--film) 0 2px,transparent 2px 6px)}
+.bar .val{position:absolute;top:50%;transform:translateY(-50%);font-size:16px;font-weight:650;white-space:nowrap;padding-left:8px}
+.bar .val.in{color:var(--emul);padding:0 10px}
+.bar .tick{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--grease);border-radius:2px}
+.chart .note{font-size:15.5px;color:var(--ink-2);margin:10px 0 0;font-style:italic}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--film);color:var(--emul);font-size:15px;line-height:1.4;padding:8px 11px;border-radius:4px;max-width:270px;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.plain{margin:0;padding:0;list-style:none}
+.plain li{padding:10px 0;border-top:1px solid #E2E4E2;font-size:17px}
+
+/* ---------- other work & skills ---------- */
+.block{padding-top:clamp(40px,6vw,80px)}
+.rows .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px 48px;padding:24px 0;border-top:2px solid var(--ink)}
+.rows .row:last-child{border-bottom:2px solid var(--ink)}
+.row h4{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.3vw,30px);line-height:1.1;letter-spacing:-.01em}
+.row h4 .hand{display:block;font-size:17px;margin-top:6px}
+.row p{margin:0;color:var(--ink-2)}
+@media (max-width:780px){.rows .row{grid-template-columns:1fr}}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.skills h4{margin:0 0 8px;font-family:var(--hand);color:var(--grease);font-weight:600;font-size:22px}
+.skills p{margin:0}
+@media (max-width:860px){.skills{grid-template-columns:1fr}}
+
+/* ---------- end ---------- */
+.end{padding-top:clamp(90px,12vw,170px);padding-bottom:50px;position:relative}
+.end .hand{font-size:clamp(19px,1.8vw,24px);margin:0 0 10px}
+.end h2{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,11vw,170px);line-height:.86;letter-spacing:.005em}
+.end h2 a{text-decoration:none;background:linear-gradient(var(--grease),var(--grease)) 0 92%/100% .09em no-repeat;transition:color .15s}
+.end h2 a:hover{color:var(--grease)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:2px solid var(--ink);font-size:16px;color:var(--ink-2)}
+.foot p{margin:0;max-width:42em}
+
+/* ---------- small screens ---------- */
+@media (max-width:760px){
+  .top .note{display:none}
+  .name span+span{margin-top:150px}
+  .reel{transform:rotate(-3deg);top:104px}
+  .frames{justify-content:flex-start;overflow:hidden}
+  .frame{flex:0 0 108px}
+  .frame .cap{font-size:11px}
+  .marks .big{display:none}
+  .say,.replay{display:none!important}
+  .mcap{display:block;font-size:19px;margin:22px 0 0;max-width:18em}
+  .intro{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap">
-  <a class="name" href="#">Hamza Kashif</a>
-  <div class="links">
+<header class="wrap top">
+  <span class="hand note">Hamza's light table, December 2026</span>
+  <nav aria-label="Main">
     <a href="#projects">Projects</a>
-    <a class="hide-sm" href="#other">Other work</a>
-    <a class="hide-sm" href="#skills">Skills</a>
+    <a href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a>
     <a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap hero" id="hero" aria-labelledby="name">
+  <h1 class="name" id="name"><span>Hamza</span><span>Kashif</span></h1>
+
+  <div class="reel" id="reel" aria-label="A film strip: a spreadsheet row becomes a script, a voiceover, an edit, a thumbnail and a published video">
+    <span class="tape l" aria-hidden="true"></span>
+    <div class="strip">
+      <div class="frames">
+        <div class="frame"><div class="win"><svg viewBox="0 0 160 106" aria-hidden="true">
+          <rect x="14" y="12" width="132" height="82" rx="4"/><path d="M14 32H146M14 52H146M14 72H146M58 12V94M102 12V94"/>
+          <rect class="red" x="10" y="48" width="140" height="28" rx="3" stroke-width="3.4"/></svg></div>
+          <div class="cap"><span>1</span><span>row</span></div></div>
+        <div class="frame"><div class="win"><svg viewBox="0 0 160 106" aria-hidden="true">
+          <path d="M22 22H120M22 38H138M22 54H104M22 70H130M22 86H82"/><path class="red" d="M90 80V92"/></svg></div>
+          <div class="cap"><span>2</span><span>script</span></div></div>
+        <div class="frame"><div class="win"><svg viewBox="0 0 160 106" aria-hidden="true">
+          <path d="M14 53H24M30 42V64M38 30V76M46 46V60M54 22V84M62 36V70M70 48V58M78 28V78M86 40V66M94 18V88M102 44V62M110 32V74M118 50V56M126 38V68M134 46V60M142 53H148"/></svg></div>
+          <div class="cap"><span>3</span><span>voice</span></div></div>
+        <div class="frame"><div class="win"><svg viewBox="0 0 160 106" aria-hidden="true">
+          <rect x="14" y="20" width="58" height="16" rx="3"/><rect x="78" y="20" width="66" height="16" rx="3"/>
+          <rect x="14" y="44" width="36" height="16" rx="3"/><rect x="56" y="44" width="88" height="16" rx="3"/>
+          <rect x="14" y="68" width="130" height="14" rx="3"/><path class="red" d="M96 10V94" stroke-width="3.2"/></svg></div>
+          <div class="cap"><span>4</span><span>edit</span></div></div>
+        <div class="frame"><div class="win"><svg viewBox="0 0 160 106" aria-hidden="true">
+          <rect x="12" y="10" width="136" height="86" rx="5"/><circle cx="112" cy="50" r="22"/><path d="M98 78C102 66 122 66 126 78"/>
+          <rect class="fill" x="22" y="24" width="58" height="14" rx="2"/><rect class="fill" x="22" y="44" width="44" height="14" rx="2"/><path class="red" d="M24 70H70" stroke-width="5"/></svg></div>
+          <div class="cap"><span>5</span><span>thumbnail</span></div></div>
+        <div class="frame" id="lastframe"><div class="win"><svg viewBox="0 0 160 106" aria-hidden="true">
+          <rect x="12" y="10" width="136" height="86" rx="10"/><path class="fill" d="M68 34L96 51L68 68Z"/>
+          <path d="M24 84H136" stroke-width="3"/><path class="red" d="M24 84H98" stroke-width="5"/><circle class="redfill" cx="98" cy="84" r="5"/></svg></div>
+          <div class="cap"><span>6</span><span>published</span></div></div>
+      </div>
+    </div>
+    <span class="tape r" aria-hidden="true"></span>
   </div>
-</div></nav>
 
-<header class="hero"><div class="wrap">
-  <div class="eyebrow">AI &amp; workflow automation</div>
-  <h1>I build automations that <em>run on their own</em>, from idea to published video.</h1>
-  <p class="lead">I'm a management student at ICN Business School in Paris. I taught myself to build self-hosted AI pipelines with n8n, Python and Docker. They produced and published videos for four monetized YouTube channels, and I've built machine-learning models on YouTube data.</p>
-  <div class="btns">
-    <a class="btn primary" href="#projects">See the projects</a>
-    <a class="btn" href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-  <div class="open">Open to a 2-month internship from mid-May 2027, and part-time roles in Paris / Île-de-France.</div>
-</div></header>
+  <div class="marks" id="marks" aria-hidden="true"></div>
+  <p class="hand say s1" id="say1">a spreadsheet row goes in</p>
+  <p class="hand say s2" id="say2">a published video comes out. Nobody touches it in between.</p>
+  <button class="replay" id="replay" type="button" hidden>run it again</button>
+  <p class="hand mcap" aria-hidden="true">A spreadsheet row goes in, a published video comes out. Nobody touches it in between.</p>
 
-<div class="wrap">
-  <div class="stats">
-    <div class="stat"><b>4</b><span>monetized YouTube channels run by my pipelines</span></div>
-    <div class="stat"><b>$150K+</b><span>of products sold through the channels' affiliate links (sales value)</span></div>
-    <div class="stat"><b>~125</b><span>nodes in the main production workflow, 50+ versions</span></div>
-    <div class="stat"><b>6,782</b><span>YouTube channels screened by my trend model</span></div>
-  </div>
-</div>
-
-<main class="wrap">
-<section id="projects">
-  <h2>Projects</h2>
-  <p class="sub">Each project links to a GitHub repository with the details. Channel names, credentials and server addresses are left out on purpose.</p>
-
-  <!-- 1 -->
-  <article class="project" id="video-automation">
-    <div class="eyebrow">2024 – 2026 · Flagship</div>
-    <h3>Self-hosted AI video automation</h3>
-    <p class="tagline">One cloud server turned a row in a spreadsheet into a finished, published video. It handled the research, script, voiceover, editing, thumbnail, upload and scheduling, with no manual steps.</p>
-    <div class="tags"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">FFmpeg</span><span class="tag">Remotion</span><span class="tag">LLM APIs</span><span class="tag">Self-hosted TTS</span><span class="tag">YouTube &amp; Instagram APIs</span><span class="tag">Oracle Cloud</span></div>
-    <figure class="light"><a href="assets/architecture.svg" target="_blank"><img src="assets/architecture.svg" alt="Architecture diagram of the self-hosted video automation stack" loading="lazy"></a>
-      <figcaption>Architecture: everything ran on a single Oracle Cloud VM behind a Caddy HTTPS proxy.</figcaption></figure>
-    <div class="two" style="margin-top:26px">
-      <ul class="points">
-        <li><b>Product review pipeline (~125 nodes):</b> keyword → product data → AI check of every video clip → script → voiceover → FFmpeg edit → upload.</li>
-        <li><b>Documentary generator:</b> long-form videos with a cloned narrator voice, scheduled publishing, thumbnails, playlists and Shorts.</li>
-        <li><b>Cartoon explainers</b> and <b>Instagram</b> news cards and Remotion reels, published through the Graph API.</li>
-      </ul>
-      <ul class="points">
-        <li><b>Built to be reliable:</b> rotation across 7 LLMs with fallbacks, rate-limit waits, and a one-job-at-a-time render queue.</li>
-        <li><b>Problems fixed:</b> a "zombie" job that froze the queue for 19 h, a 24 GB disk leak, and silent OAuth upload hangs.</li>
-        <li><b>Voice quality:</b> a text-to-speech bake-off raised pronunciation accuracy from ~90% to ~98%.</li>
-      </ul>
+  <div class="intro">
+    <p class="lead">I'm Hamza, a management student at ICN Business School in Paris. I taught myself to build <em>self-hosted AI pipelines</em> with n8n, Python and Docker. They made and published the videos for four monetized YouTube channels, and I've trained machine-learning models on YouTube data.</p>
+    <div class="side">
+      <div class="btns">
+        <a class="btn solid" href="#projects">See the projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">Message me on LinkedIn</a>
+      </div>
+      <p class="hand avail">Open to a 2-month internship from mid-May 2027, and part-time roles in Paris and Île-de-France.</p>
     </div>
-    <figure><a href="assets/review-pipeline-full.jpg" target="_blank"><img src="assets/review-pipeline-full.jpg" alt="The ~125-node review pipeline in n8n" loading="lazy"></a>
-      <figcaption>The main review pipeline in n8n: setup, scraping with AI clip checks, script and voiceover, video editing, and upload.</figcaption></figure>
-    <div class="gallery">
-      <figure><a href="assets/review-pipeline-ai-clip-check.jpg" target="_blank"><img src="assets/review-pipeline-ai-clip-check.jpg" alt="LLM rotation and AI vision checks" loading="lazy"></a>
-        <figcaption>Close-up: LLM model rotation and the vision-model fallback chain that checks every clip.</figcaption></figure>
-      <figure><a href="assets/documentary-generator.jpg" target="_blank"><img src="assets/documentary-generator.jpg" alt="Documentary generator workflow" loading="lazy"></a>
-        <figcaption>Documentary generator: sheet → render job → upload, schedule, thumbnail, playlist, Shorts.</figcaption></figure>
-      <figure><a href="assets/instagram-news-pipeline.jpg" target="_blank"><img src="assets/instagram-news-pipeline.jpg" alt="Instagram news pipeline" loading="lazy"></a>
-        <figcaption>Instagram news cards: RSS → LLM judgement and copy → render → Graph API publish with status polling.</figcaption></figure>
-      <figure><a href="assets/cartoon-explainer.jpg" target="_blank"><img src="assets/cartoon-explainer.jpg" alt="Cartoon explainer workflow" loading="lazy"></a>
-        <figcaption>Cartoon explainers: AI-agent outline → per-section scripts → render → metadata → upload.</figcaption></figure>
-    </div>
-    <a class="more" href="https://github.com/HamzaKashif023/n8n-video-automation" target="_blank" rel="noopener">Read the full write-up on GitHub →</a>
-  </article>
-
-  <!-- 2 -->
-  <article class="project" id="trend-predictor">
-    <div class="eyebrow">Dec 2026 · Machine learning</div>
-    <h3>YouTube trend &amp; virality predictor</h3>
-    <p class="tagline">A self-learning system that scores possible video topics from 0 to 100, says whether the timing is right, and ranks title and thumbnail options. It runs daily on serverless GPUs.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Modal (GPU)</span><span class="tag">LightGBM</span><span class="tag">CLIP &amp; text embeddings</span><span class="tag">Wikipedia / Wikidata / GDELT</span></div>
-    <div class="metric">
-      <div><b>6,782</b><span>channels screened</span></div>
-      <div><b>2,001</b><span>channels tracked daily</span></div>
-      <div><b>7,686</b><span>places with Wikipedia demand data</span></div>
-    </div>
-    <ul class="points" style="margin-top:16px">
-      <li><b>Honest testing:</b> a walk-forward blind test over 12 months, three baselines it has to beat, and a weekly retrain where a new model goes live only if it wins on months it has never seen.</li>
-      <li><b>A leak the gate caught:</b> the first version graded the live model on data it had already seen (a fake AUC of 0.93). I found the bug and fixed the evaluation.</li>
-      <li><b>Beyond the model:</b> wave detection (open / live / saturated), algorithm-shift alerts, a 30-day forecaster, and an audience-overlap graph built from public comments.</li>
-    </ul>
-    <a class="more" href="https://github.com/HamzaKashif023/youtube-trend-predictor" target="_blank" rel="noopener">See the code and method →</a>
-  </article>
-
-  <!-- 3 -->
-  <article class="project" id="demonetization">
-    <div class="eyebrow">Dec 2026 · Machine learning</div>
-    <h3>Predicting YouTube demonetization from public data</h3>
-    <p class="tagline">There's no public dataset of demonetized channels, so I built one: two LLMs read ~300,000 comments in which creators describe their own monetization outcome, then a model learned which public channel features go with losing it.</p>
-    <div class="tags"><span class="tag">LLM labelling (Claude, Qwen + vLLM)</span><span class="tag">LightGBM</span><span class="tag">bge-m3 &amp; CLIP</span><span class="tag">Modal H100</span></div>
-    <div class="metric">
-      <div><b>7,154</b><span>channels labelled</span></div>
-      <div><b>0.69</b><span>ROC AUC (vs 0.58 baseline)</span></div>
-      <div><b>87% vs 39%</b><span>loss rate, riskiest vs safest tenth</span></div>
-    </div>
-    <a class="more" href="https://github.com/HamzaKashif023/youtube-demonetization-model" target="_blank" rel="noopener">See the code and results →</a>
-  </article>
-</section>
-
-<section id="other">
-  <h2>Other work</h2>
-  <p class="sub">Smaller tools and earlier experience.</p>
-  <div class="smalls">
-    <div class="small"><h4>"Upload today?" bot</h4><p>Read YouTube Studio data every day and sent a WhatsApp YES / WAIT verdict, so a new upload wouldn't take views from a video still in its test window.</p></div>
-    <div class="small"><h4>Housing-alert bot</h4><p>Adapted an open-source Python scraper (credit: <a href="https://github.com/SuperMuel/crous-accommodation-notifier" target="_blank" rel="noopener">SuperMuel</a>) into a 24/7 Discord alert for student housing, running in Docker on my server.</p></div>
-    <div class="small"><h4>Web development &amp; SEO, 2022–2024</h4><p>Built 15+ WordPress and Shopify sites, wrote 500+ SEO articles and reached 50,000+ monthly clicks across several sites.</p></div>
   </div>
 </section>
 
-<section id="skills">
-  <h2>Skills</h2>
-  <p class="sub">What I used in the projects above.</p>
+<section class="wrap slides" aria-label="In numbers">
+  <div class="slide" style="--r:-2deg"><div class="win"><b>4</b></div><span>monetized YouTube channels run by my pipelines</span></div>
+  <div class="slide" style="--r:1.4deg"><div class="win"><b>$150K+</b></div><span>of products sold through the channels' affiliate links (sales value)</span></div>
+  <div class="slide" style="--r:-0.8deg"><div class="win"><b>~125</b></div><span>nodes in the main production workflow, 50+ versions</span></div>
+  <div class="slide" style="--r:2.2deg"><div class="win"><b>6,782</b></div><span>YouTube channels screened by my trend model</span></div>
+</section>
+
+<section class="wrap" id="projects" aria-labelledby="projects-h">
+  <h2 class="sec" id="projects-h">Projects<small>three of them, laid out on the table</small></h2>
+
+  <article class="print" id="video-automation">
+    <span class="tape a" aria-hidden="true"></span><span class="tape b" aria-hidden="true"></span>
+    <p class="when">2024 to 2026, the main one</p>
+    <div class="head2">
+      <h3>Self-hosted AI video automation</h3>
+      <div>
+        <p>One cloud server turned a row in a spreadsheet into a finished, published video: research, script, voiceover, editing, thumbnail, upload and scheduling, with no manual steps.</p>
+        <p class="built">Built with n8n, Docker, FFmpeg, Remotion, LLM APIs, self-hosted text-to-speech, the YouTube and Instagram APIs, on Oracle Cloud.</p>
+      </div>
+    </div>
+
+    <figure class="arch">
+      <p class="mhint">the diagram scrolls sideways</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways">
+<svg id="archsvg" xmlns="http://www.w3.org/2000/svg" viewBox="20 112 1560 780" role="img" aria-labelledby="archT" font-family="Shantell Sans, Comic Sans MS, cursive">
+  <title id="archT">Architecture: inputs feed n8n on an Oracle Cloud VM, which calls cloud AI services and publishes to YouTube and Instagram</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E1251B"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B4E4D"/>
+    </marker>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter>
+    <style>
+      #archsvg rect, #archsvg line, #archsvg path { filter:url(#rough); }
+      #archsvg .box { stroke-width:1.7 !important; }
+      #archsvg .t { fill:#111110; font-size:15px; }
+      #archsvg .ts { fill:#4B4E4D; font-size:12.5px; }
+      #archsvg .h { fill:#111110; font-size:17px; font-weight:700; }
+      #archsvg .hl { fill:#4B4E4D; font-size:14px; font-weight:650;  }
+      #archsvg .box { fill:#FFFFFF; stroke:#8F9391; stroke-width:1.2; }
+      #archsvg .grp { fill:#F1F3F2; stroke:#B9BDBB; stroke-width:1.2; }
+      #archsvg .chip { fill:#FFFFFF; stroke:#111110; stroke-width:1; }
+      #archsvg .ct { fill:#111110; font-size:13px; font-weight:600; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#FCFCFA"/>
+
+  <!-- ============ INPUTS ============ -->
+  <text x="40" y="150" class="hl">Inputs and triggers</text>
+
+  <rect x="40" y="175" width="250" height="60" rx="10" class="box"/>
+  <text x="58" y="201" class="t" font-weight="600">Admin (me)</text>
+  <text x="58" y="221" class="ts">n8n editor in the browser, login only</text>
+
+  <rect x="40" y="300" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="326" class="t" font-weight="600">Google Sheets queue</text>
+  <text x="58" y="346" class="ts">topics / keywords, status per row</text>
+
+  <rect x="40" y="372" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="398" class="t" font-weight="600">Schedules (cron)</text>
+  <text x="58" y="418" class="ts">fixed publishing slots per format</text>
+
+  <rect x="40" y="444" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="470" class="t" font-weight="600">Webhooks &amp; web forms</text>
+  <text x="58" y="490" class="ts">start a video on demand</text>
+
+  <rect x="40" y="516" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="542" class="t" font-weight="600">News &amp; trend feeds</text>
+  <text x="58" y="562" class="ts">RSS, Google Trends, product data</text>
+
+  <!-- ============ VM ============ -->
+  <rect x="330" y="125" width="740" height="700" rx="16" fill="#FFFFFF" stroke="#111110" stroke-width="1.6"/>
+  <text x="352" y="157" class="h">Oracle Cloud VM</text>
+  <text x="510" y="157" class="ts">Ubuntu, ARM64, 2 OCPU / 12 GB RAM, free DuckDNS domain</text>
+
+  <rect x="352" y="175" width="696" height="60" rx="10" class="grp"/>
+  <text x="372" y="201" class="t" font-weight="600">Caddy reverse proxy</text>
+  <text x="372" y="221" class="ts">automatic HTTPS (Let's Encrypt) for the editor and incoming webhooks</text>
+
+  <rect x="352" y="255" width="696" height="550" rx="12" fill="#FAFBFA" stroke="#9DA19F" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="372" y="282" class="hl">Docker Compose</text>
+
+  <!-- n8n container -->
+  <rect x="372" y="296" width="656" height="268" rx="12" fill="#FFFFFF" stroke="#E1251B" stroke-width="2"/>
+  <text x="394" y="328" style="font-size:20px;font-weight:800;fill:#111110">n8n</text>
+  <text x="440" y="328" class="ts">custom image, orchestrates every pipeline</text>
+  <text x="394" y="352" class="ts">Production queue: 1 job at a time (FIFO), so heavy renders never fight for CPU/RAM</text>
+
+  <rect x="394" y="372" width="112" height="34" rx="17" class="chip"/><text x="450" y="394" class="ct" text-anchor="middle">FFmpeg</text>
+  <rect x="516" y="372" width="134" height="34" rx="17" class="chip"/><text x="583" y="394" class="ct" text-anchor="middle">ImageMagick</text>
+  <rect x="660" y="372" width="200" height="34" rx="17" class="chip"/><text x="760" y="394" class="ct" text-anchor="middle">Remotion + Chromium</text>
+  <rect x="870" y="372" width="140" height="34" rx="17" class="chip"/><text x="940" y="394" class="ct" text-anchor="middle">yt-dlp</text>
+
+  <rect x="394" y="416" width="270" height="34" rx="17" class="chip"/><text x="529" y="438" class="ct" text-anchor="middle">Python: moviepy, PySceneDetect</text>
+  <rect x="674" y="416" width="190" height="34" rx="17" class="chip"/><text x="769" y="438" class="ct" text-anchor="middle">JavaScript Code nodes</text>
+  <rect x="874" y="416" width="136" height="34" rx="17" class="chip"/><text x="942" y="438" class="ct" text-anchor="middle">AI Agent nodes</text>
+
+  <text x="394" y="482" class="t" font-weight="600">Typical pipeline</text>
+  <text x="394" y="506" class="ts">next row, research and LLM script, voiceover, visuals (stock, AI images, code-drawn</text>
+  <text x="394" y="526" class="ts">animation), FFmpeg edit and loudness, thumbnail, upload and schedule, mark the row done</text>
+  <text x="394" y="548" class="ts">Retries, model fallbacks and rate-limit waits are built into each workflow.</text>
+
+  <!-- side containers -->
+  <rect x="372" y="584" width="208" height="92" rx="10" class="box"/>
+  <text x="390" y="612" class="t" font-weight="600">Kokoro TTS</text>
+  <text x="390" y="634" class="ts">self-hosted voiceover,</text>
+  <text x="390" y="652" class="ts">no per-character cost</text>
+
+  <rect x="596" y="584" width="208" height="92" rx="10" class="box"/>
+  <text x="614" y="612" class="t" font-weight="600">PocketTTS</text>
+  <text x="614" y="634" class="ts">cloned narrator voices</text>
+  <text x="614" y="652" class="ts">(OpenAI-style API)</text>
+
+  <rect x="820" y="584" width="208" height="92" rx="10" class="box"/>
+  <text x="838" y="612" class="t" font-weight="600">Headless Claude Code</text>
+  <text x="838" y="634" class="ts">writes code-drawn</text>
+  <text x="838" y="652" class="ts">animations unattended</text>
+
+  <rect x="372" y="694" width="320" height="92" rx="10" class="grp"/>
+  <text x="390" y="722" class="t" font-weight="600">Shared volumes</text>
+  <text x="390" y="744" class="ts">media library, temp render space</text>
+  <text x="390" y="762" class="ts">workflow database (SQLite)</text>
+
+  <rect x="708" y="694" width="320" height="92" rx="10" class="grp"/>
+  <text x="726" y="722" class="t" font-weight="600">Small helper bots</text>
+  <text x="726" y="744" class="ts">pronunciation checker for names,</text>
+  <text x="726" y="762" class="ts">housing-availability alerts</text>
+
+  <!-- ============ RIGHT: AI services ============ -->
+  <text x="1120" y="150" class="hl">Cloud AI services</text>
+  <rect x="1110" y="165" width="450" height="300" rx="14" class="grp"/>
+
+  <rect x="1128" y="183" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="211" class="t" font-weight="600">LLMs: Groq, OpenAI, Gemini</text>
+  <text x="1146" y="233" class="ts">scripts, titles, metadata, vision checks on clips;</text>
+  <text x="1146" y="250" class="ts">automatic model rotation when one is rate-limited</text>
+
+  <rect x="1128" y="273" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="301" class="t" font-weight="600">Image generation: Cloudflare FLUX</text>
+  <text x="1146" y="323" class="ts">scene art and thumbnails from prompts written</text>
+  <text x="1146" y="340" class="ts">by the script stage</text>
+
+  <rect x="1128" y="363" width="414" height="84" rx="10" class="box" stroke="#E1251B" stroke-width="1.6"/>
+  <text x="1146" y="391" class="t" font-weight="600">Modal (serverless GPU): ML models</text>
+  <text x="1146" y="413" class="ts">trend / virality predictor + demonetization-risk model;</text>
+  <text x="1146" y="430" class="ts">ranked topic ideas feed back into the Sheets queue</text>
+
+  <!-- ============ RIGHT: outputs ============ -->
+  <text x="1120" y="520" class="hl">Publishing and alerts</text>
+  <rect x="1110" y="535" width="450" height="290" rx="14" class="grp"/>
+
+  <rect x="1128" y="553" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="581" class="t" font-weight="600">YouTube Data API (OAuth)</text>
+  <text x="1146" y="603" class="ts">upload, scheduled publish, custom thumbnail,</text>
+  <text x="1146" y="620" class="ts">playlists, pinned comments, Shorts</text>
+
+  <rect x="1128" y="643" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="671" class="t" font-weight="600">Instagram Graph API</text>
+  <text x="1146" y="693" class="ts">reels and carousels with status polling</text>
+  <text x="1146" y="710" class="ts">and retry before publishing</text>
+
+  <rect x="1128" y="733" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="761" class="t" font-weight="600">Discord, WhatsApp</text>
+  <text x="1146" y="783" class="ts">run reports, failures, daily "upload today?"</text>
+  <text x="1146" y="800" class="ts">verdict from YouTube analytics</text>
+
+  <!-- ============ ARROWS ============ -->
+  <!-- admin -> caddy -->
+  <line x1="290" y1="205" x2="350" y2="205" stroke="#4B4E4D" stroke-width="1.8" marker-end="url(#arrowGrey)"/>
+  <!-- caddy -> n8n -->
+  <line x1="700" y1="235" x2="700" y2="294" stroke="#4B4E4D" stroke-width="1.8" marker-end="url(#arrowGrey)"/>
+  <!-- inputs -> n8n -->
+  <line x1="290" y1="331" x2="370" y2="331" stroke="#E1251B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="403" x2="370" y2="403" stroke="#E1251B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="475" x2="370" y2="475" stroke="#E1251B" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="547" x2="370" y2="547" stroke="#E1251B" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- n8n <-> TTS / claude -->
+  <line x1="476" y1="564" x2="476" y2="584" stroke="#E1251B" stroke-width="2.5"/>
+  <line x1="700" y1="564" x2="700" y2="584" stroke="#E1251B" stroke-width="2.5"/>
+  <line x1="924" y1="564" x2="924" y2="584" stroke="#E1251B" stroke-width="2.5"/>
+  <!-- n8n <-> AI services -->
+  <path d="M1030 340 C 1070 340, 1070 300, 1108 300" fill="none" stroke="#E1251B" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <!-- n8n -> publishing -->
+  <path d="M1030 520 C 1075 520, 1070 640, 1108 640" fill="none" stroke="#E1251B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- footer note -->
+  <text x="40" y="866" class="ts">API keys and OAuth tokens are kept in n8n's encrypted credential store and server environment variables, outside the published workflow files.</text>
+</svg>
+
+      </div>
+      <figcaption>How it fit together: everything ran on a single Oracle Cloud VM behind a Caddy HTTPS proxy.</figcaption>
+    </figure>
+
+    <div class="sheet">
+      <div class="head">
+        <p class="t">Contact sheet: the real workflows</p>
+        <p class="hand">drag sideways. Names, URLs and keys are hidden.</p>
+      </div>
+      <div class="neg" tabindex="0" role="region" aria-label="Workflow screenshots, scrolls sideways">
+        <figure><div class="no"><span>1</span><span>1A</span></div>
+          <a href="assets/review-pipeline-full.jpg" target="_blank"><img src="assets/review-pipeline-full.jpg" alt="The roughly 125-node review pipeline in n8n" loading="lazy" width="2400" height="960"></a>
+          <svg class="loop" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M8 6C30 -1 78 0 95 8C102 30 101 72 94 93C70 101 26 101 6 94C-1 70 -1 30 9 4"/></svg>
+          <figcaption>The main review pipeline, about 125 nodes: setup, scraping with AI clip checks, script and voiceover, editing, upload.</figcaption></figure>
+        <figure><div class="no"><span>2</span><span>2A</span></div>
+          <a href="assets/review-pipeline-ai-clip-check.jpg" target="_blank"><img src="assets/review-pipeline-ai-clip-check.jpg" alt="LLM rotation and AI vision checks" loading="lazy" width="2400" height="440"></a>
+          <figcaption>Close-up: LLM rotation and the vision-model fallback chain that checks every clip.</figcaption></figure>
+        <figure><div class="no"><span>3</span><span>3A</span></div>
+          <a href="assets/documentary-generator.jpg" target="_blank"><img src="assets/documentary-generator.jpg" alt="Documentary generator workflow" loading="lazy" width="1721" height="589"></a>
+          <figcaption>Documentary generator: sheet, render job, then upload, schedule, thumbnail, playlist and Shorts.</figcaption></figure>
+        <figure><div class="no"><span>4</span><span>4A</span></div>
+          <a href="assets/cartoon-explainer.jpg" target="_blank"><img src="assets/cartoon-explainer.jpg" alt="Cartoon explainer workflow" loading="lazy" width="2400" height="539"></a>
+          <figcaption>Cartoon explainers: an AI agent outlines, each section gets its own script, then render, metadata and upload.</figcaption></figure>
+        <figure><div class="no"><span>5</span><span>5A</span></div>
+          <a href="assets/instagram-news-pipeline.jpg" target="_blank"><img src="assets/instagram-news-pipeline.jpg" alt="Instagram news pipeline" loading="lazy" width="2400" height="330"></a>
+          <figcaption>Instagram news cards: RSS, an LLM picks and writes, render, then publish through the Graph API.</figcaption></figure>
+        <figure><div class="no"><span>6</span><span>6A</span></div>
+          <a href="assets/remotion-reels.jpg" target="_blank"><img src="assets/remotion-reels.jpg" alt="Remotion reels workflow" loading="lazy" width="1271" height="1178"></a>
+          <figcaption>Remotion reels for Instagram.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h4>what it ran</h4>
+        <ul>
+          <li><b>Product review pipeline, about 125 nodes:</b> keyword, product data, an AI check of every video clip, script, voiceover, FFmpeg edit, upload.</li>
+          <li><b>Documentary generator:</b> long-form videos with a cloned narrator voice, scheduled publishing, thumbnails, playlists and Shorts.</li>
+          <li><b>Cartoon explainers</b>, plus <b>Instagram</b> news cards and Remotion reels published through the Graph API.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>what I had to solve</h4>
+        <ul>
+          <li><b>Reliability:</b> rotation across 7 LLMs with fallbacks, rate-limit waits, and a one-job-at-a-time render queue.</li>
+          <li><b>Failures I tracked down:</b> a "zombie" job that froze the queue for 19 hours, a 24 GB disk leak, and uploads that hung silently on OAuth.</li>
+          <li><b>Voice quality:</b> a text-to-speech bake-off that raised pronunciation accuracy from about 90% to 98%.</li>
+        </ul>
+      </div>
+    </div>
+    <a class="go" href="https://github.com/HamzaKashif023/n8n-video-automation" target="_blank" rel="noopener">Read the full write-up on GitHub</a>
+  </article>
+
+  <div class="cards">
+    <article class="card" id="trend-predictor" style="--r:-0.7deg">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="when">December 2026, machine learning</p>
+      <h3>YouTube trend and virality predictor</h3>
+      <p>A self-learning system that scores possible video topics from 0 to 100, says whether the timing is right, and ranks title and thumbnail options. It runs daily on serverless GPUs (Modal).</p>
+
+      <div class="chart">
+        <p class="q">channels in the dataset</p>
+        <div class="bar" tabindex="0" data-tip="845 discovery searches turned up 6,782 channels in the two niches. Each was screened for format fit.">
+          <span class="lab">Screened</span><span class="track"><span class="fill" style="width:100%"></span><span class="val in" style="right:0">6,782</span></span></div>
+        <div class="bar" tabindex="0" data-tip="2,001 channels kept, with full catalogues and daily view snapshots.">
+          <span class="lab">Tracked daily</span><span class="track"><span class="fill" style="width:29.5%"></span><span class="val" style="left:29.5%">2,001</span></span></div>
+      </div>
+
+      <div class="chart">
+        <p class="q">picking the better of two titles or thumbnails, on months it never saw</p>
+        <div class="bar" tabindex="0" data-tip="The title and thumbnail models pick the better option 53–55% of the time. The red line is a coin flip, 50%.">
+          <span class="lab">Model</span><span class="track"><span class="fill" style="width:53%"></span><span class="ext" style="left:53%;width:2%"></span><span class="tick" style="left:calc(50% - 1.5px)"></span><span class="val" style="left:55%">53–55%</span></span></div>
+        <p class="note">The red line is a coin flip (50%). A small but real signal: most of the value comes from the timing layer and the data pipeline.</p>
+      </div>
+
+      <ul class="plain">
+        <li><b>Honest testing:</b> a 12-month walk-forward blind test and three baselines it has to beat. A new model goes live only if it wins on months it has never seen.</li>
+        <li><b>A leak the gate caught:</b> the first version graded the live model on data it had already seen, a fake AUC of 0.93. I found the bug and fixed the evaluation.</li>
+      </ul>
+      <a class="go" href="https://github.com/HamzaKashif023/youtube-trend-predictor" target="_blank" rel="noopener">See the code and method</a>
+    </article>
+
+    <article class="card" id="demonetization" style="--r:0.8deg">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="when">December 2026, machine learning</p>
+      <h3>Predicting YouTube demonetization from public data</h3>
+      <p>There's no public dataset of demonetized channels, so I built one. Two LLMs read about 300,000 comments in which creators describe their own monetization outcome. A model then learned which public channel features go with losing it.</p>
+
+      <div class="chart">
+        <p class="q">share of channels that lost or were refused monetization</p>
+        <div class="bar" tabindex="0" data-tip="In the tenth of channels the model rated riskiest, 87% had lost or been refused monetization.">
+          <span class="lab">Riskiest tenth</span><span class="track"><span class="fill" style="width:87%"></span><span class="val in" style="right:13%">87%</span></span></div>
+        <div class="bar" tabindex="0" data-tip="In the tenth rated safest, 39% had. Base rate across the dataset: 72%, because people who lose monetization post about it more.">
+          <span class="lab">Safest tenth</span><span class="track"><span class="fill" style="width:39%"></span><span class="val" style="left:39%">39%</span></span></div>
+        <p class="note">Out-of-fold results on 5,295 channels with full data.</p>
+      </div>
+
+      <div class="chart">
+        <p class="q">ROC AUC (0.5 is guessing)</p>
+        <div class="bar" tabindex="0" data-tip="All features: hand-made channel features plus title (bge-m3) and thumbnail (CLIP) embeddings.">
+          <span class="lab">Full model</span><span class="track"><span class="fill" style="width:69%"></span><span class="val" style="left:69%">0.69</span></span></div>
+        <div class="bar" tabindex="0" data-tip="Baseline: channel size only.">
+          <span class="lab">Channel size only</span><span class="track"><span class="fill muted" style="width:58%"></span><span class="val" style="left:58%">0.58</span></span></div>
+      </div>
+
+      <ul class="plain">
+        <li><b>7,154 channels labelled</b> by Claude Haiku, cross-checked by Qwen2.5-14B on an H100.</li>
+      </ul>
+      <a class="go" href="https://github.com/HamzaKashif023/youtube-demonetization-model" target="_blank" rel="noopener">See the code and results</a>
+    </article>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="other-h">
+  <h2 class="sec" id="other-h">Other work</h2>
+  <div class="rows">
+    <div class="row"><h4>"Upload today?" bot<span class="hand">YouTube Studio to WhatsApp</span></h4><p>Read YouTube Studio data every day and sent a WhatsApp YES or WAIT, so a new upload wouldn't take views from a video still in its test window.</p></div>
+    <div class="row"><h4>Housing-alert bot<span class="hand">Python, Docker, Discord</span></h4><p>Adapted an open-source Python scraper (credit: <a href="https://github.com/SuperMuel/crous-accommodation-notifier" target="_blank" rel="noopener">SuperMuel</a>) into a 24/7 Discord alert for student housing, running in Docker on my server.</p></div>
+    <div class="row"><h4>Web development and SEO<span class="hand">2022 to 2024</span></h4><p>Built 15+ WordPress and Shopify sites, wrote 500+ SEO articles and reached 50,000+ monthly clicks across several sites.</p></div>
+  </div>
+</section>
+
+<section class="wrap block" aria-labelledby="skills-h">
+  <h2 class="sec" id="skills-h">Skills</h2>
   <div class="skills">
-    <div><h4>Automation</h4><p>n8n (complex multi-branch workflows, AI agents, webhooks, error handling), Google Sheets as a control panel, YouTube, Instagram and Google APIs, OAuth</p></div>
-    <div><h4>Engineering</h4><p>Python, JavaScript, Docker / Docker Compose, Linux servers, Caddy, Oracle Cloud, Modal (serverless GPU), FFmpeg, ImageMagick, Remotion</p></div>
-    <div><h4>AI &amp; data</h4><p>LLM APIs (Groq, OpenAI, Gemini, Claude), prompt design, vision models, TTS and voice cloning, LightGBM, embeddings, honest model evaluation</p></div>
+    <div><h4>automation</h4><p>n8n (multi-branch workflows, AI agents, webhooks, error handling), Google Sheets as a control panel, YouTube, Instagram and Google APIs, OAuth.</p></div>
+    <div><h4>engineering</h4><p>Python, JavaScript, Docker and Docker Compose, Linux servers, Caddy, Oracle Cloud, Modal (serverless GPU), FFmpeg, ImageMagick, Remotion.</p></div>
+    <div><h4>AI and data</h4><p>LLM APIs (Groq, OpenAI, Gemini, Claude), prompt design, vision models, TTS and voice cloning, LightGBM, embeddings, honest model evaluation.</p></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">
-  <div class="row">
-    <div class="note">I designed and ran these systems myself. Much of the code was written together with AI coding tools (Claude Code), which I used as a pair programmer. Knowing how to direct them well is part of the skill.</div>
-    <div><a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a></div>
+<footer class="wrap end">
+  <p class="hand">building something with AI or automation?</p>
+  <h2><a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">Message me on LinkedIn</a></h2>
+  <div class="foot">
+    <p>I designed and ran these systems myself. Much of the code was written with AI coding tools (Claude Code) as a pair programmer. Knowing how to direct them well is part of the skill.</p>
+    <p><a href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a>&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
-</div></footer>
+</footer>
 
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+  /* ---------- hero: frames develop one by one, then the grease pencil comes out ---------- */
+  const hero = document.getElementById('hero');
+  const reel = document.getElementById('reel');
+  const frames = [...reel.querySelectorAll('.frame')];
+  const marks = document.getElementById('marks');
+  const say1 = document.getElementById('say1'), say2 = document.getElementById('say2');
+  const replay = document.getElementById('replay');
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // hand-drawn shapes, placed from the real positions of the frames
+  function place() {
+    const h = hero.getBoundingClientRect();
+    const f0 = frames[0].getBoundingClientRect(), f5 = frames[5].getBoundingClientRect();
+    const on = marks.querySelector('.draw.on') !== null;
+    marks.innerHTML = '';
+    const svg = (x, y, w, hgt, d, cls = '') => {
+      const s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', `0 0 ${w} ${hgt}`);
+      s.setAttribute('class', 'draw ' + cls + (on ? ' on' : ''));
+      Object.assign(s.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: hgt + 'px' });
+      [].concat(d).forEach(pd => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', pd); p.setAttribute('pathLength', '1'); s.appendChild(p); });
+      marks.appendChild(s);
+      return s;
+    };
+    // loop around the published frame
+    const pad = 16, cx = f5.left - h.left - pad, cy = f5.top - h.top - pad, cw = f5.width + pad * 2, ch = f5.height + pad * 2;
+    svg(cx, cy, cw, ch, `M${cw*.12},${ch*.1} C${cw*.4},${-ch*.04} ${cw*.86},${-ch*.02} ${cw*.97},${ch*.22} C${cw*1.03},${ch*.48} ${cw*.98},${ch*.86} ${cw*.78},${ch*.97} C${cw*.5},${ch*1.04} ${cw*.12},${ch*1.0} ${cw*.03},${ch*.74} C${-cw*.03},${ch*.46} ${cw*.02},${ch*.16} ${cw*.2},${ch*.02}`, 'big');
+    // arrow from the first note down to frame 1
+    const ax = f0.left - h.left + f0.width * .35, ay = f0.top - h.top;
+    svg(ax - 70, ay - 92, 110, 96, ['M18,8 C10,40 40,70 86,84', 'M70,70 L88,85 L66,92'], 'big arw');
+    // place the notes
+    say1.style.left = Math.max(0, ax - 170) + 'px'; say1.style.top = (ay - 150) + 'px';
+    say2.style.left = Math.min(h.width - 300, f5.left - h.left - 80) + 'px'; say2.style.top = (f5.bottom - h.top + 34) + 'px';
+    replay.style.left = say2.style.left; replay.style.top = (f5.bottom - h.top + 112) + 'px';
+  }
+
+  const timers = [];
+  function run() {
+    timers.splice(0).forEach(clearTimeout);
+    frames.forEach(f => f.classList.remove('dev'));
+    marks.querySelectorAll('.draw').forEach(d => d.classList.remove('on'));
+    say1.classList.remove('on'); say2.classList.remove('on'); replay.hidden = true;
+    timers.push(setTimeout(() => say1.classList.add('on'), 250));
+    timers.push(setTimeout(() => marks.querySelectorAll('.draw')[1]?.classList.add('on'), 350));
+    frames.forEach((f, i) => timers.push(setTimeout(() => f.classList.add('dev'), 900 + i * 520)));
+    const end = 900 + frames.length * 520 + 200;
+    timers.push(setTimeout(() => marks.querySelectorAll('.draw')[0]?.classList.add('on'), end));
+    timers.push(setTimeout(() => { say2.classList.add('on'); replay.hidden = false; }, end + 700));
+  }
+  function settle() {
+    frames.forEach(f => f.classList.add('dev'));
+    marks.querySelectorAll('.draw').forEach(d => d.classList.add('on'));
+    say1.classList.add('on'); say2.classList.add('on');
+  }
+
+  const start = () => { place(); reduce ? settle() : run(); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+  addEventListener('resize', place, { passive: true });
+  replay.addEventListener('click', run);
+
+  /* ---------- chart hover detail ---------- */
+  const tip = document.getElementById('tip');
+  const show = (el, x, y) => {
+    tip.textContent = el.dataset.tip; tip.classList.add('on');
+    const w = tip.offsetWidth, hh = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px';
+    tip.style.top = Math.max(8, y - hh - 14) + 'px';
+  };
+  const hide = () => tip.classList.remove('on');
+  document.querySelectorAll('.bar[data-tip]').forEach(el => {
+    el.addEventListener('pointermove', e => show(el, e.clientX, e.clientY));
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); });
+    el.addEventListener('blur', hide);
+  });
+})();
+</script>
 </body>
 </html>

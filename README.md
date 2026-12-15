@@ -2,7 +2,7 @@
 
 Source of my portfolio site: **[hamzakashif023.github.io](https://hamzakashif023.github.io)**
 
-One static page, hand-written HTML and CSS with no framework or build step, served by GitHub Pages.
+One static page, hand-written HTML, CSS and a little JavaScript with no framework, served by GitHub Pages. The page is laid out like a light table. Across the name runs a film strip whose frames develop one by one, from a spreadsheet row to a published video.
 
 ## What's on it
 
@@ -16,8 +16,11 @@ One static page, hand-written HTML and CSS with no framework or build step, serv
 
 | Path | What it is |
 |---|---|
-| `index.html` | The whole site: content and styles in one file |
+| `index.html` | The whole site: content, styles, the architecture diagram (inline SVG) and the script |
 | `assets/architecture.svg` | Architecture diagram of the automation stack |
 | `assets/*.jpg` | Screenshots of the n8n workflows (names, URLs and credentials hidden) |
+| `assets/tanker.woff2` | Tanker, the display typeface (Indian Type Foundry, free licence via Fontshare) |
+| `assets/erode.woff2`, `assets/erode-italic.woff2` | Erode, the text typeface (Indian Type Foundry, free licence via Fontshare) |
+| `assets/shantell.woff2` | Shantell Sans, the handwriting (SIL Open Font License) |
 
 **Contact:** [LinkedIn](https://www.linkedin.com/in/hamza-kashif)
