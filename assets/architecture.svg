@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57534E"/>
+    </marker>
+    <style>
+      .t  { fill:#1C1917; font-size:15px; }
+      .ts { fill:#57534E; font-size:12.5px; }
+      .h  { fill:#1C1917; font-size:17px; font-weight:700; }
+      .hl { fill:#78716C; font-size:12px; font-weight:700; letter-spacing:1.4px; }
+      .box { fill:#FFFFFF; stroke:#D6D3D1; stroke-width:1.2; }
+      .grp { fill:#F3EEE6; stroke:#D6CFC4; stroke-width:1.2; }
+      .chip { fill:#FFF7ED; stroke:#FDBA74; stroke-width:1; }
+      .ct { fill:#7C2D12; font-size:13px; font-weight:600; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#FAF8F4"/>
+
+  <!-- Title -->
+  <text x="40" y="58" style="font-size:28px;font-weight:800;fill:#1C1917">Self-hosted AI video automation stack</text>
+  <text x="40" y="88" class="ts" style="font-size:15px">One cloud VM runs every pipeline: topic queue → script → voice → edit → publish, with no manual steps.</text>
+
+  <!-- ============ INPUTS ============ -->
+  <text x="40" y="150" class="hl">INPUTS &amp; TRIGGERS</text>
+
+  <rect x="40" y="175" width="250" height="60" rx="10" class="box"/>
+  <text x="58" y="201" class="t" font-weight="600">Admin (me)</text>
+  <text x="58" y="221" class="ts">n8n editor in the browser, login only</text>
+
+  <rect x="40" y="300" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="326" class="t" font-weight="600">Google Sheets queue</text>
+  <text x="58" y="346" class="ts">topics / keywords, status per row</text>
+
+  <rect x="40" y="372" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="398" class="t" font-weight="600">Schedules (cron)</text>
+  <text x="58" y="418" class="ts">fixed publishing slots per format</text>
+
+  <rect x="40" y="444" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="470" class="t" font-weight="600">Webhooks &amp; web forms</text>
+  <text x="58" y="490" class="ts">start a video on demand</text>
+
+  <rect x="40" y="516" width="250" height="62" rx="10" class="box"/>
+  <text x="58" y="542" class="t" font-weight="600">News &amp; trend feeds</text>
+  <text x="58" y="562" class="ts">RSS, Google Trends, product data</text>
+
+  <!-- ============ VM ============ -->
+  <rect x="330" y="125" width="740" height="700" rx="16" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.6"/>
+  <text x="352" y="157" class="h">Oracle Cloud VM</text>
+  <text x="510" y="157" class="ts">Ubuntu · ARM64 · 2 OCPU / 12 GB RAM · free DuckDNS domain</text>
+
+  <rect x="352" y="175" width="696" height="60" rx="10" class="grp"/>
+  <text x="372" y="201" class="t" font-weight="600">Caddy reverse proxy</text>
+  <text x="372" y="221" class="ts">automatic HTTPS (Let's Encrypt) for the editor and incoming webhooks</text>
+
+  <rect x="352" y="255" width="696" height="550" rx="12" fill="#FBFAF8" stroke="#A8A29E" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="372" y="282" class="hl">DOCKER COMPOSE</text>
+
+  <!-- n8n container -->
+  <rect x="372" y="296" width="656" height="268" rx="12" fill="#FFFFFF" stroke="#C2410C" stroke-width="2"/>
+  <text x="394" y="328" style="font-size:20px;font-weight:800;fill:#1C1917">n8n</text>
+  <text x="440" y="328" class="ts">custom image · orchestrates every pipeline</text>
+  <text x="394" y="352" class="ts">Production queue: 1 job at a time (FIFO), so heavy renders never fight for CPU/RAM</text>
+
+  <rect x="394" y="372" width="112" height="34" rx="17" class="chip"/><text x="450" y="394" class="ct" text-anchor="middle">FFmpeg</text>
+  <rect x="516" y="372" width="134" height="34" rx="17" class="chip"/><text x="583" y="394" class="ct" text-anchor="middle">ImageMagick</text>
+  <rect x="660" y="372" width="200" height="34" rx="17" class="chip"/><text x="760" y="394" class="ct" text-anchor="middle">Remotion + Chromium</text>
+  <rect x="870" y="372" width="140" height="34" rx="17" class="chip"/><text x="940" y="394" class="ct" text-anchor="middle">yt-dlp</text>
+
+  <rect x="394" y="416" width="270" height="34" rx="17" class="chip"/><text x="529" y="438" class="ct" text-anchor="middle">Python: moviepy · PySceneDetect</text>
+  <rect x="674" y="416" width="190" height="34" rx="17" class="chip"/><text x="769" y="438" class="ct" text-anchor="middle">JavaScript Code nodes</text>
+  <rect x="874" y="416" width="136" height="34" rx="17" class="chip"/><text x="942" y="438" class="ct" text-anchor="middle">AI Agent nodes</text>
+
+  <text x="394" y="482" class="t" font-weight="600">Typical pipeline</text>
+  <text x="394" y="506" class="ts">pick next row → research + LLM script → voiceover → visuals (stock, AI images, code-drawn</text>
+  <text x="394" y="526" class="ts">animation) → FFmpeg edit + loudness → thumbnail → upload + schedule → mark row done</text>
+  <text x="394" y="548" class="ts">Retries, model fallbacks and rate-limit waits are built into each workflow.</text>
+
+  <!-- side containers -->
+  <rect x="372" y="584" width="208" height="92" rx="10" class="box"/>
+  <text x="390" y="612" class="t" font-weight="600">Kokoro TTS</text>
+  <text x="390" y="634" class="ts">self-hosted voiceover,</text>
+  <text x="390" y="652" class="ts">no per-character cost</text>
+
+  <rect x="596" y="584" width="208" height="92" rx="10" class="box"/>
+  <text x="614" y="612" class="t" font-weight="600">PocketTTS</text>
+  <text x="614" y="634" class="ts">cloned narrator voices</text>
+  <text x="614" y="652" class="ts">(OpenAI-style API)</text>
+
+  <rect x="820" y="584" width="208" height="92" rx="10" class="box"/>
+  <text x="838" y="612" class="t" font-weight="600">Headless Claude Code</text>
+  <text x="838" y="634" class="ts">writes code-drawn</text>
+  <text x="838" y="652" class="ts">animations unattended</text>
+
+  <rect x="372" y="694" width="320" height="92" rx="10" class="grp"/>
+  <text x="390" y="722" class="t" font-weight="600">Shared volumes</text>
+  <text x="390" y="744" class="ts">media library · temp render space</text>
+  <text x="390" y="762" class="ts">workflow database (SQLite)</text>
+
+  <rect x="708" y="694" width="320" height="92" rx="10" class="grp"/>
+  <text x="726" y="722" class="t" font-weight="600">Small helper bots</text>
+  <text x="726" y="744" class="ts">pronunciation checker for names,</text>
+  <text x="726" y="762" class="ts">housing-availability alerts</text>
+
+  <!-- ============ RIGHT: AI services ============ -->
+  <text x="1120" y="150" class="hl">CLOUD AI SERVICES</text>
+  <rect x="1110" y="165" width="450" height="300" rx="14" class="grp"/>
+
+  <rect x="1128" y="183" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="211" class="t" font-weight="600">LLMs: Groq · OpenAI · Gemini</text>
+  <text x="1146" y="233" class="ts">scripts, titles, metadata, vision checks on clips;</text>
+  <text x="1146" y="250" class="ts">automatic model rotation when one is rate-limited</text>
+
+  <rect x="1128" y="273" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="301" class="t" font-weight="600">Image generation: Cloudflare FLUX</text>
+  <text x="1146" y="323" class="ts">scene art and thumbnails from prompts written</text>
+  <text x="1146" y="340" class="ts">by the script stage</text>
+
+  <rect x="1128" y="363" width="414" height="84" rx="10" class="box" stroke="#C2410C" stroke-width="1.6"/>
+  <text x="1146" y="391" class="t" font-weight="600">Modal (serverless GPU): ML models</text>
+  <text x="1146" y="413" class="ts">trend / virality predictor + demonetization-risk model;</text>
+  <text x="1146" y="430" class="ts">ranked topic ideas feed back into the Sheets queue</text>
+
+  <!-- ============ RIGHT: outputs ============ -->
+  <text x="1120" y="520" class="hl">PUBLISHING &amp; ALERTS</text>
+  <rect x="1110" y="535" width="450" height="290" rx="14" class="grp"/>
+
+  <rect x="1128" y="553" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="581" class="t" font-weight="600">YouTube Data API (OAuth)</text>
+  <text x="1146" y="603" class="ts">upload, scheduled publish, custom thumbnail,</text>
+  <text x="1146" y="620" class="ts">playlists, pinned comments, Shorts</text>
+
+  <rect x="1128" y="643" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="671" class="t" font-weight="600">Instagram Graph API</text>
+  <text x="1146" y="693" class="ts">reels and carousels with status polling</text>
+  <text x="1146" y="710" class="ts">and retry before publishing</text>
+
+  <rect x="1128" y="733" width="414" height="76" rx="10" class="box"/>
+  <text x="1146" y="761" class="t" font-weight="600">Discord · WhatsApp</text>
+  <text x="1146" y="783" class="ts">run reports, failures, daily "upload today?"</text>
+  <text x="1146" y="800" class="ts">verdict from YouTube analytics</text>
+
+  <!-- ============ ARROWS ============ -->
+  <!-- admin -> caddy -->
+  <line x1="290" y1="205" x2="350" y2="205" stroke="#57534E" stroke-width="1.8" marker-end="url(#arrowGrey)"/>
+  <!-- caddy -> n8n -->
+  <line x1="700" y1="235" x2="700" y2="294" stroke="#57534E" stroke-width="1.8" marker-end="url(#arrowGrey)"/>
+  <!-- inputs -> n8n -->
+  <line x1="290" y1="331" x2="370" y2="331" stroke="#C2410C" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="403" x2="370" y2="403" stroke="#C2410C" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="475" x2="370" y2="475" stroke="#C2410C" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="290" y1="547" x2="370" y2="547" stroke="#C2410C" stroke-width="2" marker-end="url(#arrow)"/>
+  <!-- n8n <-> TTS / claude -->
+  <line x1="476" y1="564" x2="476" y2="584" stroke="#C2410C" stroke-width="2.5"/>
+  <line x1="700" y1="564" x2="700" y2="584" stroke="#C2410C" stroke-width="2.5"/>
+  <line x1="924" y1="564" x2="924" y2="584" stroke="#C2410C" stroke-width="2.5"/>
+  <!-- n8n <-> AI services -->
+  <path d="M1030 340 C 1070 340, 1070 300, 1108 300" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <!-- n8n -> publishing -->
+  <path d="M1030 520 C 1075 520, 1070 640, 1108 640" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- footer note -->
+  <text x="40" y="866" class="ts">API keys and OAuth tokens are kept in n8n's encrypted credential store and server environment variables, outside the published workflow files.</text>
+</svg>
