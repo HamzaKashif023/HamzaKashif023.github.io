@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Kashif · AI & Workflow Automation Projects</title>
+<meta name="description" content="Projects by Hamza Kashif: self-hosted AI video automation on n8n, a YouTube trend predictor and a demonetization-risk model.">
+<meta property="og:title" content="Hamza Kashif · AI & Workflow Automation Projects">
+<meta property="og:description" content="Self-hosted AI video pipelines on n8n, plus machine-learning projects on YouTube data.">
+<meta property="og:image" content="https://hamzakashif023.github.io/assets/review-pipeline-full.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23C2410C'/><text x='32' y='43' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='white'>HK</text></svg>">
+<style>
+  :root{
+    --bg:#FAF8F4; --panel:#F3EEE6; --card:#FFFFFF; --line:#E7E1D7;
+    --ink:#1C1917; --muted:#57534E; --soft:#78716C; --accent:#C2410C; --accent-bg:#FFF4EC;
+    --radius:16px; --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .name{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  nav .links{display:flex;gap:22px;font-size:15px}
+  nav .links a{color:var(--muted)} nav .links a:hover{color:var(--ink);text-decoration:none}
+  @media (max-width:720px){nav .links a.hide-sm{display:none}}
+
+  header.hero{padding:84px 0 56px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  h1{font-size:clamp(34px,5.2vw,56px);line-height:1.08;letter-spacing:-.025em;margin:14px 0 18px;max-width:880px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:19px;color:var(--muted);max-width:720px;margin:0 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--ink);color:var(--ink);background:transparent}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .open{margin-top:26px;display:inline-block;background:var(--accent-bg);border:1px solid #FED7AA;color:#7C2D12;padding:8px 14px;border-radius:10px;font-size:14.5px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 72px}
+  .stat{background:var(--panel);border-radius:var(--radius);padding:20px 20px 18px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.02em;line-height:1.1}
+  .stat span{color:var(--muted);font-size:14px}
+  @media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  section{padding:8px 0 64px}
+  h2{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:760px}
+  .project{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px;margin-bottom:26px}
+  .project h3{font-size:24px;letter-spacing:-.015em;margin:4px 0 10px}
+  .tagline{color:var(--muted);font-size:17px;margin:0 0 18px;max-width:820px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .tag{font-size:13px;font-weight:600;color:#7C2D12;background:var(--accent-bg);border:1px solid #FED7AA;padding:4px 11px;border-radius:999px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (max-width:820px){.two{grid-template-columns:1fr}.project{padding:22px}}
+  ul.points{margin:0;padding-left:20px} ul.points li{margin:0 0 8px}
+  figure{margin:22px 0 0}
+  figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#1a1a1a}
+  figure.light img{background:#fff}
+  figcaption{font-size:13.5px;color:var(--soft);margin-top:8px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:820px){.gallery{grid-template-columns:1fr}}
+  .more{display:inline-flex;gap:6px;font-weight:700;margin-top:20px}
+  .metric{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 4px}
+  .metric div{background:var(--panel);border-radius:12px;padding:12px 16px;min-width:150px}
+  .metric b{display:block;font-size:22px} .metric span{font-size:13.5px;color:var(--muted)}
+
+  .smalls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){.smalls{grid-template-columns:1fr}}
+  .small{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .small h4{margin:0 0 8px;font-size:17px}
+  .small p{margin:0;color:var(--muted);font-size:15px}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:820px){.skills{grid-template-columns:1fr}}
+  .skills div{background:var(--panel);border-radius:var(--radius);padding:20px}
+  .skills h4{margin:0 0 8px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+  .skills p{margin:0;font-size:15px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);font-size:14.5px}
+  footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  .note{max-width:640px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="name" href="#">Hamza Kashif</a>
+  <div class="links">
+    <a href="#projects">Projects</a>
+    <a class="hide-sm" href="#other">Other work</a>
+    <a class="hide-sm" href="#skills">Skills</a>
+    <a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">AI &amp; workflow automation</div>
+  <h1>I build automations that <em>run on their own</em>, from idea to published video.</h1>
+  <p class="lead">I'm a management student at ICN Business School in Paris. I taught myself to build self-hosted AI pipelines with n8n, Python and Docker. They produced and published videos for four monetized YouTube channels, and I've built machine-learning models on YouTube data.</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">See the projects</a>
+    <a class="btn" href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="open">Open to a 2-month internship from mid-May 2027, and part-time roles in Paris / Île-de-France.</div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>4</b><span>monetized YouTube channels run by my pipelines</span></div>
+    <div class="stat"><b>$150K+</b><span>of products sold through the channels' affiliate links (sales value)</span></div>
+    <div class="stat"><b>~125</b><span>nodes in the main production workflow, 50+ versions</span></div>
+    <div class="stat"><b>6,782</b><span>YouTube channels screened by my trend model</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="sub">Each project links to a GitHub repository with the details. Channel names, credentials and server addresses are left out on purpose.</p>
+
+  <!-- 1 -->
+  <article class="project" id="video-automation">
+    <div class="eyebrow">2024 – 2026 · Flagship</div>
+    <h3>Self-hosted AI video automation</h3>
+    <p class="tagline">One cloud server turned a row in a spreadsheet into a finished, published video. It handled the research, script, voiceover, editing, thumbnail, upload and scheduling, with no manual steps.</p>
+    <div class="tags"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">FFmpeg</span><span class="tag">Remotion</span><span class="tag">LLM APIs</span><span class="tag">Self-hosted TTS</span><span class="tag">YouTube &amp; Instagram APIs</span><span class="tag">Oracle Cloud</span></div>
+    <figure class="light"><a href="assets/architecture.svg" target="_blank"><img src="assets/architecture.svg" alt="Architecture diagram of the self-hosted video automation stack" loading="lazy"></a>
+      <figcaption>Architecture: everything ran on a single Oracle Cloud VM behind a Caddy HTTPS proxy.</figcaption></figure>
+    <div class="two" style="margin-top:26px">
+      <ul class="points">
+        <li><b>Product review pipeline (~125 nodes):</b> keyword → product data → AI check of every video clip → script → voiceover → FFmpeg edit → upload.</li>
+        <li><b>Documentary generator:</b> long-form videos with a cloned narrator voice, scheduled publishing, thumbnails, playlists and Shorts.</li>
+        <li><b>Cartoon explainers</b> and <b>Instagram</b> news cards and Remotion reels, published through the Graph API.</li>
+      </ul>
+      <ul class="points">
+        <li><b>Built to be reliable:</b> rotation across 7 LLMs with fallbacks, rate-limit waits, and a one-job-at-a-time render queue.</li>
+        <li><b>Problems fixed:</b> a "zombie" job that froze the queue for 19 h, a 24 GB disk leak, and silent OAuth upload hangs.</li>
+        <li><b>Voice quality:</b> a text-to-speech bake-off raised pronunciation accuracy from ~90% to ~98%.</li>
+      </ul>
+    </div>
+    <figure><a href="assets/review-pipeline-full.jpg" target="_blank"><img src="assets/review-pipeline-full.jpg" alt="The ~125-node review pipeline in n8n" loading="lazy"></a>
+      <figcaption>The main review pipeline in n8n: setup, scraping with AI clip checks, script and voiceover, video editing, and upload.</figcaption></figure>
+    <div class="gallery">
+      <figure><a href="assets/review-pipeline-ai-clip-check.jpg" target="_blank"><img src="assets/review-pipeline-ai-clip-check.jpg" alt="LLM rotation and AI vision checks" loading="lazy"></a>
+        <figcaption>Close-up: LLM model rotation and the vision-model fallback chain that checks every clip.</figcaption></figure>
+      <figure><a href="assets/documentary-generator.jpg" target="_blank"><img src="assets/documentary-generator.jpg" alt="Documentary generator workflow" loading="lazy"></a>
+        <figcaption>Documentary generator: sheet → render job → upload, schedule, thumbnail, playlist, Shorts.</figcaption></figure>
+      <figure><a href="assets/instagram-news-pipeline.jpg" target="_blank"><img src="assets/instagram-news-pipeline.jpg" alt="Instagram news pipeline" loading="lazy"></a>
+        <figcaption>Instagram news cards: RSS → LLM judgement and copy → render → Graph API publish with status polling.</figcaption></figure>
+      <figure><a href="assets/cartoon-explainer.jpg" target="_blank"><img src="assets/cartoon-explainer.jpg" alt="Cartoon explainer workflow" loading="lazy"></a>
+        <figcaption>Cartoon explainers: AI-agent outline → per-section scripts → render → metadata → upload.</figcaption></figure>
+    </div>
+    <a class="more" href="https://github.com/HamzaKashif023/n8n-video-automation" target="_blank" rel="noopener">Read the full write-up on GitHub →</a>
+  </article>
+
+  <!-- 2 -->
+  <article class="project" id="trend-predictor">
+    <div class="eyebrow">Dec 2026 · Machine learning</div>
+    <h3>YouTube trend &amp; virality predictor</h3>
+    <p class="tagline">A self-learning system that scores possible video topics from 0 to 100, says whether the timing is right, and ranks title and thumbnail options. It runs daily on serverless GPUs.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Modal (GPU)</span><span class="tag">LightGBM</span><span class="tag">CLIP &amp; text embeddings</span><span class="tag">Wikipedia / Wikidata / GDELT</span></div>
+    <div class="metric">
+      <div><b>6,782</b><span>channels screened</span></div>
+      <div><b>2,001</b><span>channels tracked daily</span></div>
+      <div><b>7,686</b><span>places with Wikipedia demand data</span></div>
+    </div>
+    <ul class="points" style="margin-top:16px">
+      <li><b>Honest testing:</b> a walk-forward blind test over 12 months, three baselines it has to beat, and a weekly retrain where a new model goes live only if it wins on months it has never seen.</li>
+      <li><b>A leak the gate caught:</b> the first version graded the live model on data it had already seen (a fake AUC of 0.93). I found the bug and fixed the evaluation.</li>
+      <li><b>Beyond the model:</b> wave detection (open / live / saturated), algorithm-shift alerts, a 30-day forecaster, and an audience-overlap graph built from public comments.</li>
+    </ul>
+    <a class="more" href="https://github.com/HamzaKashif023/youtube-trend-predictor" target="_blank" rel="noopener">See the code and method →</a>
+  </article>
+
+  <!-- 3 -->
+  <article class="project" id="demonetization">
+    <div class="eyebrow">Dec 2026 · Machine learning</div>
+    <h3>Predicting YouTube demonetization from public data</h3>
+    <p class="tagline">There's no public dataset of demonetized channels, so I built one: two LLMs read ~300,000 comments in which creators describe their own monetization outcome, then a model learned which public channel features go with losing it.</p>
+    <div class="tags"><span class="tag">LLM labelling (Claude, Qwen + vLLM)</span><span class="tag">LightGBM</span><span class="tag">bge-m3 &amp; CLIP</span><span class="tag">Modal H100</span></div>
+    <div class="metric">
+      <div><b>7,154</b><span>channels labelled</span></div>
+      <div><b>0.69</b><span>ROC AUC (vs 0.58 baseline)</span></div>
+      <div><b>87% vs 39%</b><span>loss rate, riskiest vs safest tenth</span></div>
+    </div>
+    <a class="more" href="https://github.com/HamzaKashif023/youtube-demonetization-model" target="_blank" rel="noopener">See the code and results →</a>
+  </article>
+</section>
+
+<section id="other">
+  <h2>Other work</h2>
+  <p class="sub">Smaller tools and earlier experience.</p>
+  <div class="smalls">
+    <div class="small"><h4>"Upload today?" bot</h4><p>Read YouTube Studio data every day and sent a WhatsApp YES / WAIT verdict, so a new upload wouldn't take views from a video still in its test window.</p></div>
+    <div class="small"><h4>Housing-alert bot</h4><p>Adapted an open-source Python scraper (credit: <a href="https://github.com/SuperMuel/crous-accommodation-notifier" target="_blank" rel="noopener">SuperMuel</a>) into a 24/7 Discord alert for student housing, running in Docker on my server.</p></div>
+    <div class="small"><h4>Web development &amp; SEO, 2022–2024</h4><p>Built 15+ WordPress and Shopify sites, wrote 500+ SEO articles and reached 50,000+ monthly clicks across several sites.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p class="sub">What I used in the projects above.</p>
+  <div class="skills">
+    <div><h4>Automation</h4><p>n8n (complex multi-branch workflows, AI agents, webhooks, error handling), Google Sheets as a control panel, YouTube, Instagram and Google APIs, OAuth</p></div>
+    <div><h4>Engineering</h4><p>Python, JavaScript, Docker / Docker Compose, Linux servers, Caddy, Oracle Cloud, Modal (serverless GPU), FFmpeg, ImageMagick, Remotion</p></div>
+    <div><h4>AI &amp; data</h4><p>LLM APIs (Groq, OpenAI, Gemini, Claude), prompt design, vision models, TTS and voice cloning, LightGBM, embeddings, honest model evaluation</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="row">
+    <div class="note">I designed and ran these systems myself. Much of the code was written together with AI coding tools (Claude Code), which I used as a pair programmer. Knowing how to direct them well is part of the skill.</div>
+    <div><a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a></div>
+  </div>
+</div></footer>
+
+</body>
+</html>
