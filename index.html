@@ -54,7 +54,7 @@ p{margin:0 0 1em}
   box-shadow:0 1px 0 rgba(0,0,0,.04)}
 
 /* ---------- top ---------- */
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding-top:22px;padding-bottom:8px;position:relative;z-index:5}
+.top{display:flex;justify-content:flex-end;align-items:baseline;gap:18px;padding-top:22px;padding-bottom:8px;position:relative;z-index:5}
 .top .note{font-size:17px}
 .top nav{display:flex;gap:22px;font-size:18px}
 .top nav a{text-decoration:none}
@@ -212,10 +212,10 @@ p{margin:0 0 1em}
 /* ---------- end ---------- */
 .end{padding-top:clamp(90px,12vw,170px);padding-bottom:50px;position:relative}
 .end .hand{font-size:clamp(19px,1.8vw,24px);margin:0 0 10px}
-.end h2{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(64px,11vw,170px);line-height:.86;letter-spacing:.005em}
+.end h2{margin:0;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:calc((min(100vw, var(--max)) - 2 * var(--pad)) / 9.4);line-height:.86;letter-spacing:.005em;white-space:nowrap}
 .end h2 a{text-decoration:none;background:linear-gradient(var(--grease),var(--grease)) 0 92%/100% .09em no-repeat;transition:color .15s}
 .end h2 a:hover{color:var(--grease)}
-.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:2px solid var(--ink);font-size:16px;color:var(--ink-2)}
+.foot{display:flex;justify-content:flex-end;gap:24px;flex-wrap:wrap;margin-top:56px;padding-top:18px;border-top:2px solid var(--ink);font-size:16px;color:var(--ink-2)}
 .foot p{margin:0;max-width:42em}
 
 /* ---------- small screens ---------- */
@@ -236,7 +236,6 @@ p{margin:0 0 1em}
 <body>
 
 <header class="wrap top">
-  <span class="hand note">Hamza's light table, December 2026</span>
   <nav aria-label="Main">
     <a href="#projects">Projects</a>
     <a href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a>
@@ -546,7 +545,7 @@ p{margin:0 0 1em}
   <div class="cards">
     <article class="card" id="trend-predictor" style="--r:-0.7deg">
       <span class="tape" aria-hidden="true"></span>
-      <p class="when">December 2026, machine learning</p>
+      <p class="when">Machine learning</p>
       <h3>YouTube trend and virality predictor</h3>
       <p>A self-learning system that scores possible video topics from 0 to 100, says whether the timing is right, and ranks title and thumbnail options. It runs daily on serverless GPUs (Modal).</p>
 
@@ -574,7 +573,7 @@ p{margin:0 0 1em}
 
     <article class="card" id="demonetization" style="--r:0.8deg">
       <span class="tape" aria-hidden="true"></span>
-      <p class="when">December 2026, machine learning</p>
+      <p class="when">Machine learning</p>
       <h3>Predicting YouTube demonetization from public data</h3>
       <p>There's no public dataset of demonetized channels, so I built one. Two LLMs read about 300,000 comments in which creators describe their own monetization outcome. A model then learned which public channel features go with losing it.</p>
 
@@ -626,7 +625,6 @@ p{margin:0 0 1em}
   <p class="hand">building something with AI or automation?</p>
   <h2><a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">Message me on LinkedIn</a></h2>
   <div class="foot">
-    <p>I designed and ran these systems myself. Much of the code was written with AI coding tools (Claude Code) as a pair programmer. Knowing how to direct them well is part of the skill.</p>
     <p><a href="https://github.com/HamzaKashif023" target="_blank" rel="noopener">GitHub</a>&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/hamza-kashif" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </footer>
